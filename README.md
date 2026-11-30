@@ -1,3 +1,5 @@
+<img src="icon/icon.png" width="128" alt="ScrollSplit icon">
+
 # ScrollSplit
 
 macOS has one "Natural scrolling" switch for both the trackpad and the mouse.
