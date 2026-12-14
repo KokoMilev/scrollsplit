@@ -3,10 +3,15 @@
 set -e
 cd "$(dirname "$0")"
 APP=ScrollSplit.app
-VERSION=1.1
+VERSION=1.2
 rm -rf $APP
 mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
-swiftc -O main.swift -o $APP/Contents/MacOS/ScrollSplit
+# One binary for Apple silicon and Intel Macs.
+BIN=$(mktemp -d)
+for arch in arm64 x86_64; do
+  swiftc -O -target $arch-apple-macos12.0 main.swift -o $BIN/$arch
+done
+lipo -create $BIN/arm64 $BIN/x86_64 -output $APP/Contents/MacOS/ScrollSplit
 
 # App icon: icon/icon.png (1024x1024) -> AppIcon.icns
 ICONSET=$(mktemp -d)/AppIcon.iconset
@@ -27,7 +32,7 @@ cat > $APP/Contents/Info.plist <<PLIST
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
-  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
