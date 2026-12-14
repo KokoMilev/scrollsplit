@@ -6,7 +6,7 @@ macOS has one "Natural scrolling" switch for both the trackpad and the mouse.
 ScrollSplit lets you set them separately. For example, use natural scrolling on
 the trackpad and standard scrolling on the mouse wheel.
 
-<img src="docs/demo.gif" width="480" alt="Animation: the mouse scrolls the right way at the desk, the trackpad scrolls backwards in a meeting, macOS has one switch for both, ScrollSplit sets each device separately">
+<img src="docs/demo.gif" width="480" alt="Animation: a stick figure scrolls with the mouse at the desk, unplugs the MacBook, walks to a meeting room, and the trackpad scrolls the wrong way. macOS has one switch for both; with ScrollSplit each device has its own setting and the swipe works.">
 
 It's a tiny menu bar app: one Swift file, no dependencies. ScrollSplit needs
 Accessibility access to change scroll events, so it is small enough to read
